@@ -5,8 +5,8 @@ technologies:
 - Refrigeration Cycle Analysis 
 - Interpolation 
 - Thermodynamics
-image: /assets/images/ac-comparison.png
-imagealt: Bar chart comparing R-134a and R-1234yf AC system performances
+image: /assets/images/ac-cycle.png
+imagealt: Diagram depicting the vapor-compression cycle used by the automobile's air conditioning system
 featured: true
 ---
 
@@ -33,7 +33,7 @@ State 1: P<sub>1</sub> = 3.731 bar abs, h<sub>1</sub> = 366.52 kJ/kg, s<sub>1</s
 State 3: P<sub>3</sub> = 13.023 bar abs, h<sub>3</sub> = 269.85 kJ/kg
 State 4 Interpolation: h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg, h<sub>f</sub> = 206.51 kJ/kg, and h<sub>g</sub> = 366.52 kJ/kg so:
 x<sub>4</sub> = (269.85 − 206.51) / (366.52 − 206.51) = 63.34 / 160.01 = 0.396
-State 2s Phase check and Interpolation: Checking the saturation table at 50 °C: s<sub>g</sub> = 1.6092 kJ/(kg·K). The 13 bar superheated table starts at s = 1.6090 kJ/(kg·K) at 50 °C). We know s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K) which is less than s<sub>g</sub>, so State 2s does not lie within the superheated region.
+State 2s Phase check and Interpolation: Checking the saturation table at 50 °C: s<sub>g</sub> = 1.6092 kJ/(kg·K). The 13 bar superheated table starts at s = 1.6090 kJ/(kg·K) at 50 °C. We know s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K) which is less than s<sub>g</sub>, so State 2s does not lie within the superheated region.
 - s<sub>f</sub> = 1.2312 kJ/(kg·K)
 - s<sub>g</sub> = 1.6092 kJ/(kg·K)
 - x<sub>2s</sub> = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.3675 / 0.3780 = 0.9722
@@ -51,6 +51,19 @@ State Summary Table:
 
 
 ## R-1234yf Performance Calculations
+1. Refrigeration effect per unit mass: 
+- q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 366.52 kJ/kg − 269.85 kJ/kg = 96.67 kJ/kg
+2. Required refrigerant mass flow rate:
+- ṁ<sub>yf</sub> = Q̇<sub>e</sub> / q<sub>e</sub> = 6.50 kW / 96.67 kJ/kg = 0.06724 kg/s
+3. Compressor Power input:
+- Ẇ<sub>c</sub> = ṁ<sub>yf</sub>(h<sub>2</sub> − h<sub>1</sub>) = (0.06724 kg/s)(395.95 kJ/kg − 366.52 kJ/kg) = 1.98 kW
+4. Cooling Coefficient of Performance:
+- COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = 6.50 kW / 1.98 kW = 3.28
+5. Condenser heat-rejection rate:
+- Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 kW + 1.98 kW = 8.48 kW
+6. Compresser inlet volumetric flow rate:
+- V̇<sub>1</sub> = ṁ<sub>yf</sub>v<sub>1</sub> = (0.06724 kg/s)(0.048235 m³/kg) = 0.003243 m³/s
+
 
 ## Baseline Comparison ofr R-134a and R-1234yf
 | Quantity | R-134a Baseline | R-1234yf Redesign | Absolute Change | Percent Change |
@@ -68,3 +81,6 @@ State Summary Table:
 
 
 ## Discussion of Results
+Switching from R-134a to R-1234yf leads to a variety of changes within the automobile's refrigeration cycle. This change increases the required mass flow rate by 33.7%, the inlet volumetric flow rate by 14.6%, and the compressor power by the same 14.6%.
+The 0.19 kW increase in compressor power is seen in the increases in the compressor power, and condensor heat rejection, of 10.6% and 2.3% respectively.
+Meanwhile, the cooling COP will drop by 9.6%, from 3.63 to 3.28 as more shaft power is required to attain the 6.5 kW cooling effect with R-1234yf.
