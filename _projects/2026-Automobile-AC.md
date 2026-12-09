@@ -24,7 +24,9 @@ Parameters:
 
 ## Operating Pressures and State Properties
 Evaporator pressure at 5 °C:  P<sub>1</sub> = P<sub>4</sub> = 3.73075 bar abs
+
 Condenser pressure at 50 °C:  P<sub>2</sub> = P<sub>3</sub> = 13.023 bar abs
+
 Condenser pressure ratio: r<sub>p</sub> = P<sub>2</sub> / P<sub>1</sub> = 13.023 bar / 3.73075 bar = 3.49
 
 3.64-3.49 / 3.64 = 0.041 percent difference
