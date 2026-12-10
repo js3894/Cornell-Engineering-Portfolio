@@ -13,7 +13,7 @@ Initial Truss FBD:
 
 - All horizontal member lengths are 2.0 m
 - All vertical member lengths are 2.5 m 
-- All diagonal member lengths are \sqrt{2.0^2 + 2.5^2} = 3.202 m 
+- All diagonal member lengths are √(2.0^2 + 2.5^2) = 3.202 m 
 - sintheta = 0.7809, costheta = 0.6247
 
 Determination of internal forces:
@@ -59,7 +59,7 @@ Based on symmetry, IJ = JK, HI = KL, AH = LG, AB = FG, BC = EF, CD = DE, HB = LF
 
 Planned Material:
 - ASTM A36 Structural Steel
-- E = 200 GPa, σ_y = 250 MPa, p = 7850 kg/m^3
+- E = 200 GPa, σ_y = 250 MPa, p = 7860 kg/m^3
 
 Our limiting members in compression were AH and GL at - 8.00kN, while our limiting members in tension were CD and DE, with 8.00kN. 
 
@@ -179,5 +179,37 @@ Midspan Vertical Deflection (Unit-Load Method at Joint D):
 | TOTAL | — | — | 46.71 m | ∑ = 200.92 kN·m |
 
 
-- Using the virtual unit forces (fi) solved for a 1.0 kN downward load at Joint D, ∑(Fi × fi × Li) = 172.58 kN·m × 1.164 = 200.88 kN·m
+- Using the virtual unit forces (fi) solved for a 1.0 kN downward load at Joint D, ∑(Fi × fi × Li) = 172.58 kN·m × 1.164 = 200.92 kN·m
 - Vertical Deflection (δD): 200,880 N·m / (6.84 × 10⁻⁴ m²) × (200 × 10⁹ Pa) = 1.47 mm ≤ 25.0 mm 
+
+
+As my buckling safety factor, as the factor closest to the limiting factor of 2, was still much higher than the required value, I can lower my entire cross section to a smaller size
+
+For this second cross-sectional iteration, I will choose a smaller hollow tube with dimensions of 45 x 45 x 3.0 mm. 
+
+Iteration 2:
+- Inner Width (bin): 45 mm − 2(3.0 mm) = 39.0 mm
+- Cross-Sectional Area (A): 45² − 39² = 504 mm² (5.04 × 10⁻⁴ m²)
+- Area Moment of Inertia (I): (45⁴ − 39⁴) / 12 = 1.481 × 10⁵ mm⁴ (1.481 × 10⁻⁷ m⁴)
+- Linear Mass: 7,860 kg/m³ × (5.04 × 10⁻⁴ m²) = 3.961 kg/m
+- Total Bridge Mass (2 Trusses): 2 × (46.71 m × 3.961 kg/m) = 370.1 kg
+- Updated Load Scaling Factor: 15.00 kN + (185.0 kg × 9.81 m/s² / 1000) / 15.00 kN = 1.121
+
+Using these numbers, we can determine our new factors of safety to still exceed the minimum values.
+
+| Design Parameter | Requirement | Initial (60 × 60 × 3.0 mm) | Iteration 2 (45 × 45 × 3.0 mm) |
+| :--- | :---: | :---: | :--- |
+| Material | — | ASTM A36 Steel | ASTM A36 Steel |
+| Total Structural Mass (2 Trusses) | Minimize | 502.2 kg | 370.1 kg (−26.3%) |
+| Max Tensile Stress (Members CD, DE) | ≤ 125 MPa | 13.61 MPa | 17.79 MPa |
+| Factor of Safety (Tensile Yield) | ≥ 2.0 | 18.4 | 14.0 |
+| Critical Buckling Load Pcr (AH, GL) | > 2 × |FAH| | 71.49 kN | 28.51 kN |
+| Factor of Safety (Buckling)** | ≥ 2.0 | 7.68 | 3.16 |
+| Midspan Vertical Deflection (δD) | ≤ 25.0 mm | 1.47 mm | 1.92 mm |
+
+
+Final Selection: Iteration 2 (ASTM A36 Steel, 45 × 45 × 3.0 mm hollow square tubing) was selected as the final design. It reduces total bridge mass, while still maintaining a reasonable factor of safety for buckling and midspan deflection.
+
+References:
+  1. Beer, F. P., Johnston, E. R., DeWolf, J. T., & Mazurek, D. F. *Statics and Mechanics of Materials* (SI Units), Appendix A (Moments of Inertia of Areas) & Appendix B (Typical Properties of Selected Materials: ASTM A36 Structural Steel)
+
