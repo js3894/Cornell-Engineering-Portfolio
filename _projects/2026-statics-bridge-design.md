@@ -14,7 +14,7 @@ Initial Truss FBD:
 - All horizontal member lengths are 2.0 m
 - All vertical member lengths are 2.5 m 
 - All diagonal member lengths are \sqrt{2.0^2 + 2.5^2} = 3.202 m 
-- sintheta = 0.7809$, costheta = 0.6247$
+- sintheta = 0.7809, costheta = 0.6247
 
 Determination of internal forces:
 
@@ -134,4 +134,50 @@ Buckling Check (Limiting Members: AH, GL at L = 3.202 m, |F| = 9.31 kN):
 - Factor of Safety (Buckling): 71.49 kN / 9.31 kN = 7.68 ≥ 2.0
 
 Midspan Vertical Deflection (Unit-Load Method at Joint D):
+- Midspan Vertical Deflection Analysis (Unit-Load / Virtual Work Method at Joint D):
+- To ensure that the bridge satisfies the ≤ 25.0 mm deflection at midspan (Joint D), the Method of Virtual Work is applied:
+   δD = ∑ (Fi × fi × Li) / (A × E)
+- Virtual Member Forces (fi):
+- We remove all real pedestrian and self-weight loads from the truss.
+- Then, we apply a single downward virtual unit load of Pvirtual = 1.00 kN (down) at the midspan bottom joint (Joint D)
+- By global equilibrium and symmetry, the virtual support reactions are Ay,v = Gy,v = 0.50 kN up.
+- Solving the left half of the truss with the Method of Joints (with sin θ = 0.7809 and cos θ = 0.6247) gives the dimensionless virtual forces (fi):
+- Joint A: 0.50 + fAH(0.7809) = 0, so fAH = −0.6403 and fAB + (−0.6403)(0.6247) = 0
+- f_AB = 0.40
+- Joint B: −fAB + fBC = 0, so fBC = 0.40 and fBH = 0 (no virtual load at Joint B)
+- Joint H: −(−0.6403)(0.7809) − fHC(0.7809) = 0, so fHC = 0.6403 and −(−0.6403)(0.6247) + fHI + (0.6403)(0.6247) = 0 
+- fHI = −0.8
+- Joint C: (0.6403)(0.7809) + fCI = 0, so fCI = −0.5 and −0.4 − (0.6403)(0.6247) + fCD = 0
+- fCD = 0.8
+- Joint I: −(−0.5000) − fID(0.7809) = 0, so fID = 0.6403 and −(−0.8000) + fIJ + (0.6403)(0.6247) = 0
+- fIJ = −1.2
 
+
+| Member | Real Force F_i (kN) | Virtual Force f_i | Length L_i (m) | F_i × f_i × L_i (kN·m) |
+| :--- | :---: | :---: | :---: | :---: |
+| AB | +5.82 | +0.4000 | 2.00 | 4.66 |
+| BC | +5.82 | +0.4000 | 2.00 | 4.66 |
+| CD | +9.31 | +0.8000 | 2.00 | 14.90 |
+| DE | +9.31 | +0.8000 | 2.00 | 14.90 |
+| EF | +5.82 | +0.4000 | 2.00 | 4.66 |
+| FG | +5.82 | +0.4000 | 2.00 | 4.66 |
+| HI | −9.31 | −0.8000 | 2.00 | 14.90 |
+| IJ | −10.48 | −1.2000 | 2.00 | 25.15 |
+| JK | −10.48 | −1.2000 | 2.00 | 25.15 |
+| KL | −9.31 | −0.8000 | 2.00 | 14.90 |
+| AH | −9.31 | −0.6403 | 3.202 | 19.09 |
+| GL | −9.31 | −0.6403 | 3.202 | 19.09 |
+| BH | +2.91 | 0.0000 | 2.50 | 0.00 |
+| CI | −1.46 | −0.5000 | 2.50 | 1.83 |
+| DJ | 0.00 | 0.0000 | 2.50 | 0.00 |
+| EK | −1.46 | −0.5000 | 2.50 | 1.83 |
+| FL | +2.91 | 0.0000 | 2.50 | 0.00 |
+| HC | +5.59 | +0.6403 | 3.202 | 11.46 |
+| ID | +1.86 | +0.6403 | 3.202 | 3.81 |
+| KD | +1.86 | +0.6403 | 3.202 | 3.81 |
+| LE | +5.59 | +0.6403 | 3.202 | 11.46 |
+| TOTAL | — | — | 46.71 m | ∑ = 200.92 kN·m |
+
+
+- Using the virtual unit forces (fi) solved for a 1.0 kN downward load at Joint D, ∑(Fi × fi × Li) = 172.58 kN·m × 1.164 = 200.88 kN·m
+- Vertical Deflection (δD): 200,880 N·m / (6.84 × 10⁻⁴ m²) × (200 × 10⁹ Pa) = 1.47 mm ≤ 25.0 mm 
