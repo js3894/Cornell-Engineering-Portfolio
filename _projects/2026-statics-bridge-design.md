@@ -11,6 +11,8 @@ featured: true
 
 Initial Truss FBD:
 
+![Sloped-End Pratt Truss FBD](/assets/images/Truss-Draft.png)
+
 - All horizontal member lengths are 2.0 m
 - All vertical member lengths are 2.5 m 
 - All diagonal member lengths are √(2.0^2 + 2.5^2) = 3.202 m 
